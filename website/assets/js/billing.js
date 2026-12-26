@@ -40,8 +40,14 @@
       .replace(/"/g, "&quot;");
   }
 
+  const API_BASE =
+    window.location.hostname.endsWith("github.io")
+      ? "https://dblens-billing.chenboxin1992.workers.dev"
+      : "";
+
   async function apiJson(url, opts = {}) {
-    const resp = await fetch(url, {
+    const fullUrl = url.startsWith("/") ? `${API_BASE}${url}` : url;
+    const resp = await fetch(fullUrl, {
       headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
       ...opts,
     });
