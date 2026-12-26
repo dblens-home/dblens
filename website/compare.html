@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBLens vs DataGrip, Navicat, TablePlus &amp; DBeaver — Objective Comparison</title>
+  <meta name="description" content="Compare DBLens (Rust + GPUI) against JetBrains DataGrip, Navicat Premium, TablePlus, and DBeaver across RAM usage, frame rate, free tier limits, Time Machine rollback, AI Agent CLI, SHA-256 audit logs, and perpetual pricing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://dblens.dev/compare.html">
+  <link rel="alternate" hreflang="en" href="https://dblens.dev/compare.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://dblens.dev/compare.html?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://dblens.dev/compare.html?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://dblens.dev/compare.html?lang=de">
+  <link rel="alternate" hreflang="es" href="https://dblens.dev/compare.html?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://dblens.dev/compare.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dblens.dev/compare.html">
+  <meta property="og:title" content="DBLens vs DataGrip, Navicat, TablePlus &amp; DBeaver">
+  <meta property="og:description" content="Objective engineering comparison: <35 MB Rust + GPUI vs JVM/Electron tools, Time Machine rollback, and integrated `dblens` CLI Agent Skill.">
+  <meta property="og:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DBLens vs DataGrip, Navicat, TablePlus &amp; DBeaver">
+  <meta name="twitter:description" content="Native Rust 120 FPS, Time Machine rollback, Cross-DB Federated SQL &amp; integrated `dblens` CLI Agent Skill.">
+  <meta name="twitter:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dblens.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "Compare", "item": "https://dblens.dev/compare.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to comparison matrix</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/img/favicon.svg" alt="DBLens" width="28" height="28">
+        <span>DBLens</span>
+        <span class="brand-ver">v2.0</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="./index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="./index.html#agent-cli" data-i18n="nav_cli">CLI &amp; Agent</a></li>
+          <li><a href="./index.html#datasources" data-i18n="nav_datasources">Engines</a></li>
+          <li><a href="./compare.html" aria-current="page" data-i18n="nav_compare">Compare</a></li>
+          <li><a href="./pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="./docs.html" data-i18n="nav_docs">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" data-lang-select aria-label="Select display language">
+          <option value="en">EN</option>
+          <option value="zh-CN">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+        </select>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark theme">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary" href="./index.html#download" data-i18n="nav_download">Download Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h1 style="margin:0 0 14px;font-size:clamp(1.9rem,3.4vw,2.65rem);letter-spacing:-0.03em;line-height:1.18;" data-i18n="cmp_h1">DBLens vs DataGrip, Navicat, TablePlus &amp; DBeaver</h1>
+          <p data-i18n="cmp_p">An objective comparison of architecture, memory footprint, free tier limits, production rollback safety, AI agent CLI support, and transparent pricing.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th class="hl">DBLens v2.0</th>
+                <th>DataGrip</th>
+                <th>Navicat Premium</th>
+                <th>TablePlus</th>
+                <th>DBeaver CE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Core Architecture</td>
+                <td class="hl">Rust + GPUI Native GPU</td>
+                <td>Java (JVM / Swing)</td>
+                <td>C++ Native</td>
+                <td>Swift / C++ Native</td>
+                <td>Java (Eclipse RCP)</td>
+              </tr>
+              <tr>
+                <td>Idle Memory Footprint</td>
+                <td class="hl"><span class="yes">&lt; 35 MB</span></td>
+                <td>1.2 – 2.4 GB</td>
+                <td>180 – 350 MB</td>
+                <td>60 – 120 MB</td>
+                <td>800 MB – 1.8 GB</td>
+              </tr>
+              <tr>
+                <td>100k-Row Grid Frame Rate</td>
+                <td class="hl"><span class="yes">120 FPS Virtualized</span></td>
+                <td>60 FPS (GC pauses)</td>
+                <td>60 FPS</td>
+                <td>60 – 120 FPS</td>
+                <td>30 – 60 FPS</td>
+              </tr>
+              <tr>
+                <td>Free Edition Limits</td>
+                <td class="hl"><span class="yes">Unlimited connections / tabs / rows</span></td>
+                <td><span class="no">30-day trial only</span></td>
+                <td><span class="no">14-day trial only</span></td>
+                <td><span class="partial">2 tabs / 2 windows cap</span></td>
+                <td><span class="yes">Open source</span></td>
+              </tr>
+              <tr>
+                <td>Native Agent CLI &amp; SKILL.md</td>
+                <td class="hl"><span class="yes">Integrated client CLI (`dblens`) + SKILL.md</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+              </tr>
+              <tr>
+                <td>Safe-Prod Time Machine Rollback</td>
+                <td class="hl"><span class="yes">Auto pre-image &amp; 1-click rollback</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+              </tr>
+              <tr>
+                <td>Live Dry-Run Blast-Radius Estimator</td>
+                <td class="hl"><span class="yes">Exact row count + 5-row sample</span></td>
+                <td><span class="partial">Static warning</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="partial">Manual SQL preview</span></td>
+                <td><span class="partial">Missing-WHERE check</span></td>
+              </tr>
+              <tr>
+                <td>Driver-Layer Read-Only Lock</td>
+                <td class="hl"><span class="yes">GUI + CLI hard-block (exit 3)</span></td>
+                <td><span class="yes">Read-only mode</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="yes">Safe mode</span></td>
+                <td><span class="yes">Read-only mode</span></td>
+              </tr>
+              <tr>
+                <td>SHA-256 Hash-Chained Audit Log</td>
+                <td class="hl"><span class="yes">Cryptographic tamper detection</span></td>
+                <td><span class="no">Plain text log</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="partial">Enterprise only</span></td>
+              </tr>
+              <tr>
+                <td>Cross-DB Virtual Federation SQL</td>
+                <td class="hl"><span class="yes">Native cross-engine SQL JOINs</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="no">None</span></td>
+              </tr>
+              <tr>
+                <td>EXPLAIN Index Advisor + A/B Speedup</td>
+                <td class="hl"><span class="yes">1-click index + speedup factor</span></td>
+                <td><span class="partial">Plan graph only</span></td>
+                <td><span class="partial">Basic EXPLAIN</span></td>
+                <td><span class="no">None</span></td>
+                <td><span class="partial">Plan tree only</span></td>
+              </tr>
+              <tr>
+                <td>Languages Built-In</td>
+                <td class="hl"><span class="yes">5 (EN · ZH · JA · DE · ES)</span></td>
+                <td>English + plugins</td>
+                <td>EN / ZH / JA</td>
+                <td>English only</td>
+                <td>Community i18n</td>
+              </tr>
+              <tr>
+                <td>Individual Pro Pricing</td>
+                <td class="hl"><span class="yes">$79 perpetual / $39 yr (3 devices)</span></td>
+                <td>$229 / yr subscription</td>
+                <td>$1,599 perpetual / $69.9 mo</td>
+                <td>$99 (1 device only)</td>
+                <td>$250 / yr (Pro)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hero-actions" style="margin-top:32px;">
+          <a class="btn btn-primary btn-lg" href="./index.html#download" data-i18n="hero_cta_primary">Download DBLens v2.0 Free</a>
+          <a class="btn btn-outline btn-lg" href="./pricing.html" data-i18n="nav_pricing">Pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 DBLens. Native Rust + GPUI Database Studio &amp; Agent CLI.</span>
+        <a href="./index.html">Back to Home →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>

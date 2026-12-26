@@ -1,0 +1,16 @@
+{
+  "name": "DBLens — Native Rust + GPUI Multi-Datasource Database Studio",
+  "short_name": "DBLens",
+  "description": "120 FPS Rust + GPUI multi-datasource database client with Safe-Prod Time Machine rollback, Cross-DB Federated SQL, SHA-256 audit chains, and dblens-cli for local AI agents.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

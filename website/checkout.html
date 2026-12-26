@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBLens Checkout — Stripe, Paddle, Alipay &amp; WeChat Pay Licensing</title>
+  <meta name="description" content="Subscribe to DBLens Pro or Team or buy a perpetual offline Ed25519 license using Stripe, Paddle, Alipay (支付宝), or WeChat Pay (微信支付) with instant cryptographic key issuance.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://dblens.dev/checkout.html">
+  <link rel="alternate" hreflang="en" href="https://dblens.dev/checkout.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://dblens.dev/checkout.html?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://dblens.dev/checkout.html?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://dblens.dev/checkout.html?lang=de">
+  <link rel="alternate" hreflang="es" href="https://dblens.dev/checkout.html?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://dblens.dev/checkout.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dblens.dev/checkout.html">
+  <meta property="og:title" content="DBLens Checkout — Global &amp; Domestic China Payment Gateways">
+  <meta property="og:description" content="Pay with Stripe, Paddle, Alipay QR, or WeChat Pay v3 QR and receive an instant offline Ed25519 license key.">
+  <meta property="og:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DBLens Checkout &amp; Instant Ed25519 License Issuance">
+  <meta name="twitter:description" content="Stripe · Paddle · Alipay (支付宝) · WeChat Pay (微信支付) with HMAC-SHA256 verified webhooks.">
+  <meta name="twitter:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dblens.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://dblens.dev/pricing.html" },
+      { "@type": "ListItem", "position": 3, "name": "Checkout", "item": "https://dblens.dev/checkout.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to checkout</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/img/favicon.svg" alt="DBLens" width="28" height="28">
+        <span>DBLens</span>
+        <span class="brand-ver">v2.0</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="./index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="./index.html#agent-cli" data-i18n="nav_cli">CLI &amp; Agent</a></li>
+          <li><a href="./compare.html" data-i18n="nav_compare">Compare</a></li>
+          <li><a href="./pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="./portal.html" data-i18n="nav_portal">Portal</a></li>
+          <li><a href="./docs.html" data-i18n="nav_docs">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" data-lang-select aria-label="Select display language">
+          <option value="en">EN</option>
+          <option value="zh-CN">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+        </select>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark theme">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-outline" href="./portal.html" data-i18n="nav_manage_sub">Manage Subscription</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="checkout-head">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+          <span class="step-num">CHECKOUT / GLOBAL &amp; DOMESTIC CHINA PAYMENT GATEWAYS</span>
+          <span id="billing-server-status" class="status-badge status-pending">Connecting to billing engine...</span>
+        </div>
+        <h1 data-i18n="chk_h1">Subscribe or buy a perpetual DBLens license</h1>
+        <p data-i18n="chk_p">Choose international card checkout (Stripe / Paddle) or domestic China QR scan (Alipay / WeChat Pay). Every paid order verifies cryptographically via HMAC-SHA256 webhook and immediately issues an offline Ed25519 license key.</p>
+      </div>
+    </section>
+
+    <section class="container" id="dblens-checkout-app">
+      <div class="checkout-layout">
+        <!-- Left Column: Configuration Form -->
+        <div>
+          <form id="checkout-form" novalidate>
+            <!-- Step 1: Plan & Seats -->
+            <div class="panel-card">
+              <div class="panel-step-title">
+                <span data-i18n="chk_step1">1. Select Plan, Seats &amp; Currency</span>
+                <span class="step-num">PRO / TEAM</span>
+              </div>
+
+              <div id="plan-picker-grid" class="plan-picker-grid" role="group" aria-label="License plans"></div>
+
+              <div class="checkout-controls-row">
+                <div class="field-group">
+                  <label class="field-label" for="checkout-seats" data-i18n="chk_seats">Licensed Seats</label>
+                  <div class="seat-stepper">
+                    <button type="button" id="seat-minus" aria-label="Decrease seats">−</button>
+                    <input id="checkout-seats" type="number" min="1" max="500" value="1">
+                    <button type="button" id="seat-plus" aria-label="Increase seats">+</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="checkout-currency" data-i18n="chk_currency">Settlement Currency</label>
+                  <select id="checkout-currency" class="field-select">
+                    <option value="USD">USD ($) — Global</option>
+                    <option value="CNY">CNY (¥) — China Domestic</option>
+                    <option value="JPY">JPY (¥) — Japan</option>
+                    <option value="EUR">EUR (€) — Europe</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Customer Details -->
+            <div class="panel-card">
+              <div class="panel-step-title">
+                <span data-i18n="chk_step2">2. Licensee Identity (Encoded into Ed25519 Certificate)</span>
+                <span class="step-num">REQUIRED</span>
+              </div>
+
+              <div class="checkout-controls-row" style="margin-top:0;">
+                <div class="field-group">
+                  <label class="field-label" for="checkout-email" data-i18n="chk_email">Work or Personal Email *</label>
+                  <input id="checkout-email" class="field-input" type="email" autocomplete="email" placeholder="alex@company.dev" required>
+                  <div id="checkout-email-error" class="field-error" role="alert"></div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="checkout-name" data-i18n="chk_name">Holder Name or Company</label>
+                  <input id="checkout-name" class="field-input" type="text" autocomplete="name" placeholder="Alex Rivera / Acme Corp">
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Domestic + International Payment Gateway -->
+            <div class="panel-card">
+              <div class="panel-step-title">
+                <span data-i18n="chk_step3">3. Payment Gateway (International &amp; Domestic China)</span>
+                <span class="step-num">4 GATEWAYS</span>
+              </div>
+
+              <div class="gateway-group-label" data-i18n="chk_gw_intl">International Payments (USD / EUR / JPY)</div>
+              <div class="gateway-grid">
+                <button type="button" class="gateway-card selected" data-gateway="stripe" aria-pressed="true">
+                  <span class="gw-mark gw-stripe" aria-hidden="true">ST</span>
+                  <div>
+                    <div class="gw-title">Stripe Checkout</div>
+                    <div class="gw-desc">Visa, Mastercard, Amex, Apple Pay, Google Pay &amp; recurring subscriptions.</div>
+                  </div>
+                </button>
+
+                <button type="button" class="gateway-card" data-gateway="paddle" aria-pressed="false">
+                  <span class="gw-mark gw-paddle" aria-hidden="true">PD</span>
+                  <div>
+                    <div class="gw-title">Paddle (Global MoR)</div>
+                    <div class="gw-desc">Merchant of Record with automated EU VAT, UK GST &amp; US sales tax invoicing.</div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="gateway-group-label" data-i18n="chk_gw_cn">Domestic China QR Payments (中国大陆人民币扫码 · CNY)</div>
+              <div class="gateway-grid">
+                <button type="button" class="gateway-card" data-gateway="alipay" aria-pressed="false">
+                  <span class="gw-mark gw-alipay" aria-hidden="true">支</span>
+                  <div>
+                    <div class="gw-title">Alipay · 支付宝</div>
+                    <div class="gw-desc">原生扫码支付 · 支持支付宝余额、花呗与国内企业电子发票自动开具。</div>
+                  </div>
+                </button>
+
+                <button type="button" class="gateway-card" data-gateway="wechat" aria-pressed="false">
+                  <span class="gw-mark gw-wechat" aria-hidden="true">微</span>
+                  <div>
+                    <div class="gw-title">WeChat Pay · 微信支付</div>
+                    <div class="gw-desc">Native v3 扫码支付 · 微信零钱与储蓄卡秒级回调签发离线许可证。</div>
+                  </div>
+                </button>
+              </div>
+
+              <div style="margin-top:20px;">
+                <button id="btn-create-order" type="submit" class="btn btn-primary btn-lg" style="width:100%;" data-i18n="chk_submit">
+                  Create Secure Order &amp; Proceed to Payment
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Sticky Order Summary & Live QR / Webhook Fulfillment -->
+        <aside class="summary-sticky">
+          <div class="panel-card">
+            <div class="panel-step-title">
+              <span data-i18n="chk_summary">Order Summary</span>
+              <span class="step-num">ED25519</span>
+            </div>
+
+            <div class="summary-row"><span>Plan</span><strong id="sum-plan">DBLens Pro (Perpetual)</strong></div>
+            <div class="summary-row"><span>Billing Cycle</span><strong id="sum-cycle">Perpetual (Buy Once)</strong></div>
+            <div class="summary-row"><span>Seats</span><strong id="sum-seats">1 seat(s)</strong></div>
+            <div class="summary-row"><span>Gateway</span><strong id="sum-gateway">Stripe</strong></div>
+
+            <div class="summary-total">
+              <span style="font-weight:700;">Total Due</span>
+              <span id="sum-total" class="summary-total-val">$79.00 USD</span>
+            </div>
+
+            <ul class="detail-list" style="margin-top:12px;">
+              <li><span class="detail-bullet"></span><span><strong>Instant offline key:</strong> Verified locally inside DBLens Studio &amp; its integrated <code>dblens</code> CLI with Ed25519.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Zero lock-in:</strong> Renew, add seats, upgrade Pro → Team, or cancel anytime in the Portal.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Tamper-evident ledger:</strong> Every webhook event is HMAC-SHA256 verified and SHA-256 audited.</span></li>
+            </ul>
+
+            <div id="payment-settlement-mount"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 DBLens. Stripe · Paddle · Alipay · WeChat Pay · Ed25519 Offline Licensing.</span>
+        <a href="./portal.html">Already subscribed? Open Customer Portal →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/billing.js" defer></script>
+</body>
+</html>

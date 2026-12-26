@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBLens — Native Rust + GPUI 120 FPS Database Studio &amp; AI Agent CLI</title>
+  <meta name="description" content="DBLens is a native Rust + GPUI multi-datasource database client (<35MB RAM, 120 FPS virtualized grid) with an integrated CLI built directly into the client. Free forever for PostgreSQL, MySQL, SQLite, Redis, MongoDB & ClickHouse. Pro adds Time Machine rollback, Cross-DB Federated SQL, SHA-256 audit chains, and integrated `dblens` CLI + Agent SKILL.md.">
+  <meta name="keywords" content="DBLens, Rust database client, GPUI database GUI, TablePlus alternative, DataGrip alternative, Navicat alternative, PostgreSQL client, MySQL client, SQLite GUI, Redis client, MongoDB client, ClickHouse client, database CLI for AI agents, dblens CLI, database rollback time machine, cross-database federated SQL">
+  <meta name="author" content="DBLens Team">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#FAF9F6">
+
+  <link rel="canonical" href="https://dblens.dev/">
+  <link rel="alternate" hreflang="en" href="https://dblens.dev/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dblens.dev/?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://dblens.dev/?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://dblens.dev/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://dblens.dev/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://dblens.dev/">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- Open Graph / International Social SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DBLens">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://dblens.dev/">
+  <meta property="og:title" content="DBLens v2.0 — Native Rust + GPUI Database Studio &amp; AI Agent CLI">
+  <meta property="og:description" content="Under 35 MB RAM, 120 FPS virtualized grids, free Community edition with zero limits, Safe-Prod Time Machine rollback, and integrated `dblens` CLI + SKILL.md for local AI agents.">
+  <meta property="og:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DBLens Rust + GPUI Multi-Datasource Native Database Studio with Integrated CLI">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DBLens v2.0 — 120 FPS Rust + GPUI Database Studio &amp; Agent CLI">
+  <meta name="twitter:description" content="Native Rust database studio with built-in CLI &amp; Agent Skill. Safe-Prod Time Machine rollback, Cross-DB Federated SQL, SHA-256 audit chains &amp; 5 languages.">
+  <meta name="twitter:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- Structured Data: Organization + WebSite + SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dblens.dev/#org",
+        "name": "DBLens",
+        "url": "https://dblens.dev/",
+        "logo": "https://dblens.dev/assets/img/favicon.svg",
+        "description": "Fast, safe, native Rust + GPUI multi-datasource database engineering tools and Agent CLIs."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dblens.dev/#website",
+        "url": "https://dblens.dev/",
+        "name": "DBLens Official Website",
+        "publisher": { "@id": "https://dblens.dev/#org" },
+        "inLanguage": ["en", "zh-CN", "ja", "de", "es"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "DBLens",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+        "softwareVersion": "2.0.0",
+        "url": "https://dblens.dev/",
+        "screenshot": "https://dblens.dev/assets/img/dblens-studio-live.png",
+        "publisher": { "@id": "https://dblens.dev/#org" },
+        "description": "Native Rust + GPUI 120 FPS multi-datasource database desktop studio and Agent CLI supporting PostgreSQL, MySQL, SQLite, Redis, MongoDB, ClickHouse, and enterprise engines.",
+        "featureList": [
+          "120 FPS GPUI virtualized data grid (<35 MB RAM)",
+          "Integrated `dblens` CLI (in-app terminal + single-binary headless mode) with embedded Agent SKILL.md",
+          "Safe-Prod Time Machine pre-image snapshots & 1-click rollback",
+          "Live Dry-Run blast-radius estimator & driver-level Read-Only Locks",
+          "Cross-Datasource Virtual Federation SQL engine",
+          "Visual EXPLAIN Auto Index Advisor & A/B query benchmarks",
+          "Tamper-evident SHA-256 hash-chained compliance audit log",
+          "5 built-in languages: English, Chinese, Japanese, German, Spanish"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Community Edition",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Perpetual License",
+            "price": "79",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Team / Enterprise Perpetual Seat",
+            "price": "199",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the free DBLens Community edition cap connections, tabs, or result rows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. DBLens Community is permanently free for personal and commercial use with unlimited connections, tabs, windows, and query rows across PostgreSQL, MySQL, SQLite, Redis, MongoDB, and ClickHouse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the integrated dblens CLI prevent local AI agents from accidentally wiping production data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any mutating SQL (INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE) run through the integrated `dblens` CLI automatically executes a read-only Dry-Run blast-radius estimate and exits with code 2 unless --yes is explicitly supplied. Even with --yes, a Time Machine pre-image snapshot is captured before writing, Read-Only locks block writes at the driver layer, and --mask-pii scrubs sensitive fields from LLM outputs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does DBLens AI Copilot or Error Self-Healing ever upload row data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. DBLens enforces a strict Schema-Only boundary: only table names, column types, and foreign-key DDL are included in model context. You can also connect a local Ollama instance for 100% air-gapped inference."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Pro and Team licenses activate in completely air-gapped networks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. DBLens uses offline Ed25519 asymmetric cryptographic signatures verified locally inside the binary with zero cloud accounts, license servers, or telemetry callbacks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" aria-label="DBLens Home">
+        <img src="./assets/img/favicon.svg" alt="DBLens" width="28" height="28">
+        <span>DBLens</span>
+        <span class="brand-ver">v2.0</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="#agent-cli" data-i18n="nav_cli">CLI &amp; Agent</a></li>
+          <li><a href="#datasources" data-i18n="nav_datasources">Engines</a></li>
+          <li><a href="./compare.html" data-i18n="nav_compare">Compare</a></li>
+          <li><a href="./pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="./docs.html" data-i18n="nav_docs">Docs</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <select class="lang-select" data-lang-select aria-label="Select display language">
+          <option value="en">EN</option>
+          <option value="zh-CN">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+        </select>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle Light / Dark theme">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#download" data-i18n="nav_download">Download Free</a>
+        <button id="mobile-nav-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Editorial Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div class="hero-meta-line" data-i18n="hero_meta">
+            Rust + GPUI 2.0  /  Windows · macOS · Linux  /  Open-Core &amp; Agent CLI
+          </div>
+
+          <h1 data-i18n="hero_h1">The native Rust database studio built for speed, safety, and AI agents</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Written from scratch in Rust and GPUI. Under 35 MB RAM, 120 FPS virtualized grids, and zero limits in the free Community edition. Pro adds Safe-Prod Time Machine rollback, Cross-DB Federated SQL, SHA-256 audit chains, and an integrated CLI (`dblens`) with an official Agent Skill built right into the client.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero_cta_primary">Download DBLens v2.0 Free</a>
+            <a class="btn btn-outline btn-lg" href="./compare.html" data-i18n="hero_cta_compare">Compare vs DataGrip &amp; TablePlus</a>
+            <a class="btn btn-link btn-lg" href="./docs.html" data-i18n="hero_cta_docs">Read Docs →</a>
+          </div>
+
+          <p class="hero-footnote" data-i18n="hero_footnote">
+            Ships with two real embedded SQLite databases (commerce-main &amp; analytics-warehouse) so you can test Federation SQL, Schema Diff, and Time Machine rollback out of the box.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Stage -->
+    <section class="stage-section" aria-label="DBLens Desktop Capture and Interactive Sandboxes">
+      <div class="container">
+        <div class="stage-tabs" role="tablist" aria-label="Switch interactive preview">
+          <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-stage="live" data-chrome-title="DBLens — commerce-main / main.orders (Rust + GPUI · 120 FPS)" data-i18n="tab_live">Desktop Studio</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="cli" data-chrome-title="Integrated CLI (`dblens`) — Agent Skill Guardrail, Snapshot &amp; SHA-256 Audit" data-i18n="tab_cli">Integrated CLI &amp; Agent</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="timemachine" data-chrome-title="Safe-Prod Time Machine — Pre-Image Snapshot &amp; 1-Click Rollback" data-i18n="tab_tm">Time Machine</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="federation" data-chrome-title="Cross-DB Virtual Federation SQL — commerce-main × analytics-warehouse" data-i18n="tab_fed">Federated SQL</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="explain" data-chrome-title="Visual EXPLAIN — Auto Index Advisor &amp; A/B Benchmark" data-i18n="tab_explain">EXPLAIN Advisor</button>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-chrome">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div id="stage-chrome-title">DBLens — commerce-main / main.orders (Rust + GPUI · 120 FPS)</div>
+            <div>120 FPS</div>
+          </div>
+
+          <!-- Panel 1: Authentic Live English Neutral-Graphite Desktop Capture -->
+          <div id="stage-live" class="stage-panel active" role="tabpanel">
+            <img
+              class="stage-screenshot"
+              src="./assets/img/dblens-studio-live.png"
+              alt="DBLens Rust + GPUI native desktop studio live screenshot: neutral graphite theme, Read-Only lock, 5-language EN switcher, dual live SQLite databases, 120 FPS orders grid, column properties inspector, and multi-cell aggregation"
+              width="1456"
+              height="939"
+              loading="eager"
+            >
+            <div class="stage-caption">
+              <span>Live Rust + GPUI capture · Dual real SQLite DBs: <code>commerce-main</code> (5 tables, 2 views) &amp; <code>analytics-warehouse</code> (3 tables)</span>
+              <span>Selected 3 cells · <code>SUM: 15979.00 · AVG: 5326.33</code></span>
+            </div>
+          </div>
+
+          <!-- Panel 2: Interactive Pro CLI & AI Agent Skill Sandbox -->
+          <div id="stage-cli" class="stage-panel" role="tabpanel">
+            <div class="sandbox-wrap">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Integrated `dblens` CLI + SKILL.md: Safe AI Agent Workflow (Dry-Run → Snapshot → Rollback)</div>
+                <div class="sandbox-actions">
+                  <button id="cli-step-dryrun" class="sb-btn sb-btn-danger" type="button">1. Agent Dry-Run</button>
+                  <button id="cli-step-exec" class="sb-btn sb-btn-accent" type="button">2. Confirm (--yes)</button>
+                  <button id="cli-step-rollback" class="sb-btn sb-btn-good" type="button">3. Rollback &amp; Verify Audit</button>
+                </div>
+              </div>
+              <pre id="cli-stage-output" class="code-view">$ dblens skill install
+Installed DBLens Agent Skill -&gt; ~/.local/share/DBLens/skills/dblens/SKILL.md
+
+$ dblens query sqlite-commerce "SELECT id, email, phone FROM customers LIMIT 2;" --mask-pii --json
+{
+  "ok": true,
+  "execution_ms": 0.24,
+  "rows": [
+    { "id": "38775", "email": "su***@retail.io", "phone": "139-****-3310" },
+    { "id": "39211", "email": "qi***@fincloud.com", "phone": "186-****-9921" }
+  ]
+}</pre>
+              <div id="cli-stage-log" class="sandbox-log">Click steps 1 → 2 → 3 above to see how the integrated dblens CLI protects databases from rogue AI agent mutations.</div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Interactive Time Machine Sandbox -->
+          <div id="stage-timemachine" class="stage-panel" role="tabpanel">
+            <div class="sandbox-wrap">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Safe-Prod Time Machine: Pre-Mutation Image Capture &amp; 1-Click Rollback</div>
+                <div class="sandbox-actions">
+                  <button id="tm-stage-del" class="sb-btn sb-btn-danger" type="button">Simulate DELETE</button>
+                  <button id="tm-stage-rb" class="sb-btn sb-btn-good" type="button">1-Click Rollback</button>
+                </div>
+              </div>
+              <pre class="code-view"><span class="cmt">-- Dry-Run estimates exact blast radius, then persists reverse SQL before writing</span>
+<span class="kw">DELETE FROM</span> orders <span class="kw">WHERE</span> order_id = <span class="num">904823</span>;
+<span class="cmt">-- Auto-generated rollback: INSERT OR REPLACE INTO "orders" VALUES (904823, 'ORD-20261224-003', 39211, 'PENDING', 12900.00, 'CNY');</span></pre>
+              <div class="stage-table-wrap">
+                <table class="stage-table">
+                  <thead>
+                    <tr><th>order_id</th><th>order_no</th><th>customer_id</th><th>status</th><th>total_amount</th><th>currency</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>904821</td><td>ORD-20261224-001</td><td>41022</td><td><span class="pill-tag pill-good">PAID</span></td><td>2480.00</td><td>CNY</td></tr>
+                    <tr id="tm-stage-row"><td>904823</td><td>ORD-20261224-003</td><td>39211</td><td><span class="pill-tag pill-warn">PENDING</span></td><td>12900.00</td><td>CNY</td></tr>
+                    <tr><td>904828</td><td>ORD-20261224-008</td><td>41890</td><td><span class="pill-tag pill-accent">SHIPPED</span></td><td>1860.00</td><td>CNY</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="tm-stage-log" class="sandbox-log">Click Simulate DELETE to watch pre-image snapshot capture and lossless 1-click restoration.</div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Cross-DB Virtual Federation SQL -->
+          <div id="stage-federation" class="stage-panel" role="tabpanel">
+            <div class="sandbox-wrap">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Cross-Datasource Virtual Federation SQL across two independent databases</div>
+                <span class="pill-tag pill-accent">sq_commerce__orders × sq_analytics__customer_segments</span>
+              </div>
+              <pre class="code-view"><span class="cmt">-- Join orders in commerce-main with customer_segments in analytics-warehouse directly</span>
+<span class="kw">SELECT</span> o.order_no, s.segment_name, s.region, o.status, o.total_amount, s.credit_limit
+<span class="kw">FROM</span> sq_commerce__orders o
+<span class="kw">JOIN</span> sq_analytics__customer_segments s <span class="kw">ON</span> o.customer_id = s.customer_id
+<span class="kw">ORDER BY</span> o.total_amount <span class="kw">DESC LIMIT</span> <span class="num">4</span>;</pre>
+              <div class="stage-table-wrap">
+                <table class="stage-table">
+                  <thead>
+                    <tr><th>order_no</th><th>segment_name</th><th>region</th><th>status</th><th>total_amount</th><th>credit_limit</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>ORD-20261224-003</td><td>Financial Enterprise</td><td>North</td><td><span class="pill-tag pill-warn">PENDING</span></td><td>12900.00</td><td>500000.00</td></tr>
+                    <tr><td>ORD-20261224-010</td><td>Financial Enterprise</td><td>North</td><td><span class="pill-tag pill-good">PAID</span></td><td>7450.00</td><td>500000.00</td></tr>
+                    <tr><td>ORD-20261223-091</td><td>CloudOps Team</td><td>North</td><td><span class="pill-tag pill-good">PAID</span></td><td>4800.00</td><td>80000.00</td></tr>
+                    <tr><td>ORD-20261224-006</td><td>Strategic Key Account</td><td>East</td><td><span class="pill-tag pill-good">PAID</span></td><td>4320.00</td><td>200000.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="sandbox-log is-good">Federated across 2 independent SQLite engines: materialized 22 rows, returned 4 rows in 1.4 ms.</div>
+            </div>
+          </div>
+
+          <!-- Panel 5: Visual EXPLAIN Auto Index Advisor -->
+          <div id="stage-explain" class="stage-panel" role="tabpanel">
+            <div class="sandbox-wrap">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Visual EXPLAIN: Hotspot Detection, Index Synthesis &amp; A/B Benchmark</div>
+                <button id="idx-stage-btn" class="sb-btn sb-btn-accent" type="button">Apply Index &amp; Re-Test</button>
+              </div>
+              <pre class="code-view"><span class="kw">SELECT</span> order_id, order_no, total_amount <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> status = <span class="str">'PAID'</span> <span class="kw">ORDER BY</span> total_amount <span class="kw">DESC</span>;
+<span class="cmt">-- Advisor suggestion: CREATE INDEX IF NOT EXISTS idx_orders_status_total ON orders (status, total_amount);</span></pre>
+              <div id="idx-stage-plan" style="margin-top:14px;font-family:var(--font-mono);font-size:0.84rem;color:#E2E6EE;">
+                <span class="pill-tag pill-danger">SCAN orders + USE TEMP B-TREE FOR ORDER BY</span> &nbsp;·&nbsp; <strong>18.4 ms</strong> (2 hotspots)
+              </div>
+              <div id="idx-stage-log" class="sandbox-log is-warn">Full table scan &amp; temporary sort detected. Click Apply Index &amp; Re-Test to measure speedup.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swiss Hairline Spec Ledger -->
+    <section class="ledger" aria-label="Architecture Benchmarks">
+      <div class="container">
+        <div class="ledger-grid">
+          <div class="ledger-cell">
+            <div class="ledger-num">120 FPS</div>
+            <div class="ledger-label" data-i18n="ledger_1">GPUI virtualized grid — 100k+ rows with zero jank</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num">&lt; 35 MB</div>
+            <div class="ledger-label" data-i18n="ledger_2">Native Rust binary — no JVM or Electron overhead</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num">10+ Engines</div>
+            <div class="ledger-label" data-i18n="ledger_3">Relational, NoSQL, OLAP &amp; enterprise engines unified</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-num">Zero Trust</div>
+            <div class="ledger-label" data-i18n="ledger_4">Schema-Only AI, Read-Only locks &amp; SHA-256 audit chain</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alternating Editorial Feature Spreads -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="cap_h2">Engineered for production safety, keyboard speed, and autonomous agents</h2>
+          <p data-i18n="cap_p">Every capability lives inside one native Rust client — combining the 120 FPS desktop studio, built-in CLI terminal, and JSON-first headless `dblens` CLI.</p>
+        </div>
+
+        <!-- Spread 01: Safe-Prod Time Machine -->
+        <article class="spread">
+          <div class="spread-copy">
+            <div class="spread-index"><span>01 / PRODUCTION SAFETY</span><span class="tier-tag">PRO</span></div>
+            <h3 data-i18n="sp1_h3">Safe-Prod Time Machine &amp; Live Dry-Run Blast-Radius Guard</h3>
+            <p data-i18n="sp1_p">Never guess what an UPDATE or DELETE will touch. DBLens runs a live read-only Dry-Run showing exact affected rows and a 5-row preview, then captures a pre-image snapshot with 1-click transactional rollback before writing.</p>
+            <ul class="detail-list">
+              <li><span class="detail-bullet"></span><span><strong>Zero server plugins:</strong> Works with any standard read/write user — no binlog or superuser required.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Staged commit queue:</strong> Inline edits stage locally first; press <span class="kbd">Ctrl+S</span> to inspect dialect SQL before committing.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Peripheral safety bar:</strong> 2px top environment indicator (PROD / STG / DEV / LOCAL) eliminates wrong-tab mistakes.</span></li>
+            </ul>
+          </div>
+          <div class="spread-visual">
+            <div class="spread-card">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Interactive Sandbox · commerce-main.orders</div>
+                <div class="sandbox-actions">
+                  <button id="tm-spread-del" class="sb-btn sb-btn-danger" type="button">Simulate DELETE</button>
+                  <button id="tm-spread-rb" class="sb-btn sb-btn-good" type="button">Rollback</button>
+                </div>
+              </div>
+              <div class="stage-table-wrap" style="margin-top:0;">
+                <table class="stage-table">
+                  <thead>
+                    <tr><th>order_id</th><th>order_no</th><th>status</th><th>total_amount</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>904821</td><td>ORD-20261224-001</td><td><span class="pill-tag pill-good">PAID</span></td><td>2480.00</td></tr>
+                    <tr id="tm-spread-row"><td>904823</td><td>ORD-20261224-003</td><td><span class="pill-tag pill-warn">PENDING</span></td><td>12900.00</td></tr>
+                    <tr><td>904826</td><td>ORD-20261224-006</td><td><span class="pill-tag pill-good">PAID</span></td><td>4320.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="tm-spread-log" class="sandbox-log">Click Simulate DELETE to test Time Machine pre-image capture and lossless rollback.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spread 02 (Flipped): Integrated Client CLI & AI Agent Skill -->
+        <article id="agent-cli" class="spread spread-flip">
+          <div class="spread-copy">
+            <div class="spread-index"><span>02 / AGENT AUTOMATION</span><span class="tier-tag">INTEGRATED CLI</span></div>
+            <h3 data-i18n="sp2_h3">Integrated Client CLI (`dblens`) &amp; Official SKILL.md for Local AI Agents</h3>
+            <p data-i18n="sp2_p">No separate CLI app to install or maintain. Open the built-in CLI terminal inside DBLens Studio (Ctrl+`) or invoke `dblens <command> --json` directly from Claude Code, Cursor, Antigravity, or Codex — protected by exit-code Dry-Run guardrails and Read-Only locks.</p>
+            <ul class="detail-list">
+              <li><span class="detail-bullet"></span><span><strong>One unified binary:</strong> Run <code>dblens</code> for GUI or <code>dblens &lt;command&gt;</code> for CLI — sharing OS Keychain credentials, Time Machine snapshots, and SHA-256 audit logs natively.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Exit-code 2 guardrail:</strong> Unconfirmed mutations never execute — agents receive structured JSON blast radius first.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>1-command skill install:</strong> Run <code>dblens skill install</code> (or click Install inside the app) to drop <code>SKILL.md</code> straight into your local agent workspace.</span></li>
+            </ul>
+          </div>
+          <div class="spread-visual">
+            <div class="spread-card">
+              <div class="sandbox-bar" style="margin-bottom:10px;">
+                <div class="sandbox-title">Integrated Client CLI · 19 Subcommands</div>
+                <button class="sb-btn" style="height:26px;font-size:0.74rem;" type="button" data-copy="dblens skill install">Copy Install</button>
+              </div>
+              <pre class="code-view"><span class="cmt"># 1. Install official Agent SKILL.md via the unified `dblens` client</span>
+dblens skill install
+
+<span class="cmt"># 2. Agent queries with automatic PII masking</span>
+dblens query sqlite-commerce <span class="str">"SELECT * FROM customers"</span> --mask-pii --json
+
+<span class="cmt"># 3. Guarded mutation + instant Time Machine rollback</span>
+dblens query sqlite-commerce <span class="str">"DELETE FROM orders WHERE status='FAILED'"</span> --yes --json
+dblens time-machine rollback snap-20261225 --yes --json
+
+<span class="cmt"># 4. Cryptographically verify SHA-256 audit chain</span>
+dblens audit verify --json</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spread 03: Cross-DB Federation SQL -->
+        <article class="spread">
+          <div class="spread-copy">
+            <div class="spread-index"><span>03 / FEDERATION &amp; DIFF</span><span class="tier-tag">PRO</span></div>
+            <h3 data-i18n="sp3_h3">Cross-Datasource Virtual Federation SQL &amp; Zero-Downtime Diff</h3>
+            <p data-i18n="sp3_p">Join tables across independent SQLite, PostgreSQL, and MySQL instances in a single SQL query without writing throwaway ETL scripts. Pair it with Schema/Data Diff and the 0–100 Zero-Downtime Migration Linter.</p>
+            <ul class="detail-list">
+              <li><span class="detail-bullet"></span><span><strong>In-memory virtual tables:</strong> Materializes active tables into clean namespaces for instant cross-engine JOINs and aggregations.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Zero-Downtime Linter:</strong> Scores migration DDL (0–100) and flags table-locking <code>ALTER</code>, non-concurrent index builds, and destructive drops.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Primary-key Data Diff:</strong> Computes exact added, modified, and deleted rows with reviewable sync SQL.</span></li>
+            </ul>
+          </div>
+          <div class="spread-visual">
+            <div class="spread-card">
+              <div class="sandbox-bar" style="margin-bottom:10px;">
+                <div class="sandbox-title">Federated SQL · Dual Real SQLite Engines</div>
+                <span class="pill-tag pill-accent">2 Sources</span>
+              </div>
+              <pre class="code-view"><span class="kw">SELECT</span> s.region,
+       s.segment_name,
+       <span class="fn">COUNT</span>(o.order_id) <span class="kw">AS</span> orders,
+       <span class="fn">ROUND</span>(<span class="fn">SUM</span>(o.total_amount), <span class="num">2</span>) <span class="kw">AS</span> gmv
+<span class="kw">FROM</span> sq_commerce__orders o
+<span class="kw">JOIN</span> sq_analytics__customer_segments s
+  <span class="kw">ON</span> o.customer_id = s.customer_id
+<span class="kw">GROUP BY</span> s.region, s.segment_name
+<span class="kw">ORDER BY</span> gmv <span class="kw">DESC</span>;</pre>
+              <div class="sandbox-log is-good">Materialized 22 rows across commerce-main &amp; analytics-warehouse in 1.2 ms.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spread 04 (Flipped): Visual EXPLAIN -->
+        <article class="spread spread-flip">
+          <div class="spread-copy">
+            <div class="spread-index"><span>04 / QUERY PERFORMANCE</span><span class="tier-tag">PRO</span></div>
+            <h3 data-i18n="sp4_h3">Visual EXPLAIN Auto Index Advisor &amp; A/B Query Benchmarks</h3>
+            <p data-i18n="sp4_p">Turn opaque query plans into visual hotspots. DBLens derives concrete composite CREATE INDEX DDL from your WHERE and ORDER BY clauses, applies it in one click, and measures exact before/after speedup.</p>
+            <ul class="detail-list">
+              <li><span class="detail-bullet"></span><span><strong>A/B baseline lock:</strong> Captures pre-optimization latency and hotspot counts to prove real speedup multipliers.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Schema-Only AI self-healing:</strong> Repairs column/table typos on failed queries using local DDL metadata only.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Pinned result diff:</strong> Pin a query's output before refactoring SQL and verify zero regressions automatically.</span></li>
+            </ul>
+          </div>
+          <div class="spread-visual">
+            <div class="spread-card">
+              <div class="sandbox-bar">
+                <div class="sandbox-title">Visual EXPLAIN A/B Comparison</div>
+                <button id="idx-spread-btn" class="sb-btn sb-btn-accent" type="button">Apply Index &amp; Re-Test</button>
+              </div>
+              <div id="idx-spread-plan" style="padding:12px 14px;border-radius:6px;background:#0D0E12;border:1px solid #262933;font-family:var(--font-mono);font-size:0.82rem;color:#E2E6EE;">
+                <span class="pill-tag pill-danger">SCAN orders + USE TEMP B-TREE FOR ORDER BY</span> &nbsp;·&nbsp; <strong>18.4 ms</strong>
+              </div>
+              <div id="idx-spread-log" class="sandbox-log is-warn">Full table scan &amp; temporary sort detected. Click Apply Index &amp; Re-Test to measure speedup.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spread 05: Keyboard, Read-Only Locks & SHA-256 Compliance -->
+        <article class="spread">
+          <div class="spread-copy">
+            <div class="spread-index"><span>05 / ERGONOMICS &amp; ZERO-TRUST SECURITY</span><span class="tier-tag">COMMUNITY + PRO</span></div>
+            <h3 data-i18n="sp5_h3">Keyboard-First Grid, Read-Only Locks &amp; SHA-256 Compliance</h3>
+            <p data-i18n="sp5_p">Switch between DataGrip, TablePlus, and VS Code keymaps. Lock production replicas read-only at the driver layer, auto-mask emails/cards/tokens, plot 120 FPS SVG BI charts, and verify every query against a tamper-evident SHA-256 audit chain.</p>
+            <ul class="detail-list">
+              <li><span class="detail-bullet"></span><span><strong>Driver-layer Read-Only Lock:</strong> Blocks every write and DDL in both GUI and integrated <code>dblens</code> CLI (exit code 3).</span></li>
+              <li><span class="detail-bullet"></span><span><strong>SHA-256 Hash-Chained Audit Log:</strong> Every event hashes its predecessor; tampering with a single byte is caught by <code>audit verify</code>.</span></li>
+              <li><span class="detail-bullet"></span><span><strong>Instant 5-language UI:</strong> Switch between English, Chinese, Japanese, German, and Spanish without restarting.</span></li>
+            </ul>
+          </div>
+          <div class="spread-visual">
+            <div class="spread-card-light">
+              <table class="spec-table">
+                <thead>
+                  <tr><th>Shortcut</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="kbd">Ctrl+K</span></td><td>Cross-database fuzzy jump to any table, column, or command</td></tr>
+                  <tr><td><span class="kbd">Ctrl+Enter</span></td><td>Run statement at cursor (<span class="kbd">Ctrl+Shift+Enter</span> runs full script)</td></tr>
+                  <tr><td><span class="kbd">Ctrl+D</span> / <span class="kbd">Ctrl+/</span></td><td>Duplicate SQL line / Toggle <code>--</code> SQL comment</td></tr>
+                  <tr><td><span class="kbd">Ctrl+S</span></td><td>Commit staged grid edits &amp; auto-capture Time Machine snapshot</td></tr>
+                  <tr><td><span class="kbd">Shift+Click</span></td><td>Multi-cell selection with live SUM / AVG / MIN / MAX in status bar</td></tr>
+                  <tr><td><span class="kbd">Ctrl+Shift+F</span></td><td>Multi-dialect SQL formatter &amp; named parameter preview</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Datasources Directory -->
+    <section id="datasources" class="section section-ruled">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="ds_h2">One native binary for every database in your stack</h2>
+          <p data-i18n="ds_p">Paste any standard URI (postgres://, mysql://, redis://, mongodb://, clickhouse://, sqlite://) to auto-configure TLS, environment tags, and OS Keychain credentials.</p>
+        </div>
+
+        <div class="engine-table-wrap">
+          <table class="engine-table">
+            <thead>
+              <tr>
+                <th>Engine</th>
+                <th>Category</th>
+                <th>Native Driver &amp; Security Capabilities</th>
+                <th>Edition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">PG</span>PostgreSQL</span></td>
+                <td>Relational</td>
+                <td>Async native protocol, SSH bastion tunnels, TLS, JSONB formatting &amp; lock-wait tree</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">MY</span>MySQL / MariaDB</span></td>
+                <td>Relational</td>
+                <td>Async protocol, multi-result sets, visual DDL designer &amp; unused index detection</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">SQ</span>SQLite 3</span></td>
+                <td>Embedded</td>
+                <td>WAL + 32MB cache tuning, physical .db snapshot backups &amp; dual live local databases</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">RD</span>Redis</span></td>
+                <td>Key-Value</td>
+                <td>Non-blocking SCAN browser, 1-click TTL extend/persist, built-in CLI &amp; Big-Key scan</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">MG</span>MongoDB</span></td>
+                <td>Document</td>
+                <td>Tree / JSON / Table views, ObjectId search &amp; aggregation pipeline explorer</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">CH</span>ClickHouse</span></td>
+                <td>OLAP Columnar</td>
+                <td>High-speed async HTTP engine, streaming pagination &amp; instant BI SVG charts</td>
+                <td><span class="edition-free">Community Free</span></td>
+              </tr>
+              <tr>
+                <td><span class="eng-name"><span class="eng-code">ENT</span>Oracle / SQL Server / Dameng DM8 / OceanBase</span></td>
+                <td>Enterprise</td>
+                <td>Dialect highlighting, enterprise schema metadata, SHA-256 audit log &amp; offline Ed25519</td>
+                <td><span class="edition-team">Team Edition</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section id="pricing" class="section section-ruled">
+      <div class="container">
+        <div class="billing-row">
+          <div class="section-intro" style="margin-bottom:0;">
+            <h2 data-i18n="price_h2">Honest Open-Core pricing — perpetual buy-once option</h2>
+            <p data-i18n="price_p">Core multi-database editing is free forever with unlimited connections, tabs, and rows. Upgrade to Pro for Time Machine rollback, integrated `dblens` CLI Agent automation, and deep diagnostics.</p>
+          </div>
+          <div class="billing-switch" role="group" aria-label="Switch billing period">
+            <button class="billing-btn active" type="button" data-billing="perpetual" data-i18n="bill_perp">Perpetual (Buy Once)</button>
+            <button class="billing-btn" type="button" data-billing="annual" data-i18n="bill_ann">Annual</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-col">
+            <div>
+              <div class="price-head">
+                <h3 class="price-tier">Community</h3>
+                <span class="edition-free">Free Forever</span>
+              </div>
+              <div class="price-amount">$0</div>
+              <div class="price-cycle">Personal &amp; commercial use · Unlimited connections, tabs, windows &amp; rows</div>
+              <ul class="price-features">
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>PostgreSQL, MySQL, SQLite, Redis, MongoDB &amp; ClickHouse</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>120 FPS virtualized grid, staged commits &amp; Read-Only locks</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>SQL LSP diagnostics, multi-result sets, formatter &amp; 5 languages</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Table designer, SSH tunnels, PII masking &amp; CSV/JSON/SQL transfer</span></li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#download">Download Community</a>
+          </article>
+
+          <article class="price-col is-pro">
+            <div>
+              <div class="price-head">
+                <h3 class="price-tier">Pro</h3>
+                <span class="edition-team">14-Day Free Trial</span>
+              </div>
+              <div id="pro-price-val" class="price-amount">$79</div>
+              <div id="pro-price-cycle" class="price-cycle">One-time perpetual license · 3 devices · 1 yr updates + offline Ed25519 key</div>
+              <ul class="price-features">
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Community across up to 3 personal devices</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Integrated CLI (`dblens`) + Agent SKILL.md</strong> for Claude Code, Cursor &amp; Antigravity</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Safe-Prod Time Machine rollback &amp; Live Dry-Run blast-radius guard</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Cross-DB Virtual Federation SQL, EXPLAIN Advisor &amp; BI Charts</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Schema/Data Diff, Zero-Downtime Linter, ER Canvas &amp; AI Self-Heal</span></li>
+              </ul>
+            </div>
+            <a id="pro-checkout-cta" class="btn btn-accent" href="./checkout.html?plan=pro_perpetual">Buy Pro (Stripe · Alipay · WeChat)</a>
+          </article>
+
+          <article class="price-col">
+            <div>
+              <div class="price-head">
+                <h3 class="price-tier">Team / Enterprise</h3>
+                <span class="brand-ver">Air-Gapped</span>
+              </div>
+              <div id="team-price-val" class="price-amount">$199</div>
+              <div id="team-price-cycle" class="price-cycle">Per seat perpetual · Enterprise drivers, SHA-256 audit &amp; offline Ed25519</div>
+              <ul class="price-features">
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Pro + volume seat discounts</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Oracle, SQL Server, Dameng DM8 &amp; OceanBase enterprise drivers</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tamper-evident SHA-256 hash-chained compliance audit log</span></li>
+                <li><svg class="check-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>100% offline Ed25519 key issuance for air-gapped networks</span></li>
+              </ul>
+            </div>
+            <a id="team-checkout-cta" class="btn btn-outline" href="./checkout.html?plan=team_perpetual">Order Team Seats</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-ruled">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="faq_h2">Frequently asked questions</h2>
+          <p data-i18n="faq_p">Clear answers on free limits, agent safety guardrails, privacy, and offline licensing.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>Does the free Community edition limit connections, tabs, or query rows?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Never. Community is permanently free for personal and commercial use with unlimited connections, tabs, windows, and result rows across PostgreSQL, MySQL, SQLite, Redis, MongoDB, and ClickHouse.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How does the integrated dblens CLI stop local AI agents from wiping production tables?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Every mutating query sent through <code>dblens query</code> runs a live read-only Dry-Run blast-radius estimator and blocks with exit code <code>2</code> unless <code>--yes</code> is explicitly passed. Even with <code>--yes</code>, a Time Machine pre-image snapshot is captured before writing, Read-Only locks hard-block writes with exit code <code>3</code>, and <code>--mask-pii</code> scrubs sensitive values before they reach any LLM context.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Does DBLens AI Copilot or Error Self-Healing upload business rows?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              No. DBLens enforces a strict Schema-Only contract: only table names, column data types, and foreign-key DDL are serialized. You can point the AI endpoint to local Ollama for zero-network inference, and all secrets stay encrypted in the OS Keychain.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Can Pro &amp; Team licenses activate in completely air-gapped environments?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              Yes. License keys are cryptographically signed with Ed25519 and verified locally inside DBLens Studio &amp; its integrated <code>dblens</code> CLI — no cloud accounts, activation servers, or background telemetry.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Band -->
+    <section id="download" class="download-band">
+      <div class="container">
+        <div class="download-grid">
+          <div>
+            <h2 data-i18n="dl_h2">Install DBLens Studio (GUI + Integrated CLI) in seconds</h2>
+            <p data-i18n="dl_p">Zero Java runtime. Zero Electron memory tax. One single native binary ships the GPUI desktop studio, built-in CLI terminal, headless `dblens` CLI, and embedded SKILL.md.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="./docs.html#install">Windows / macOS / Linux Guide</a>
+              <a class="btn btn-outline btn-lg" href="./docs.html#cli">Agent CLI &amp; Skill Docs</a>
+            </div>
+          </div>
+
+          <div class="cmd-box">
+            <div class="cmd-bar">
+              <span>Build, test &amp; install Agent Skill</span>
+              <button class="sb-btn" style="height:26px;font-size:0.74rem;" type="button" data-copy="cargo test --workspace && cargo run --release -p dblens-app -- skill install">Copy</button>
+            </div>
+            <pre><span class="cmt"># Run all real-SQLite, client CLI &amp; billing integration tests</span>
+cargo test --workspace
+
+<span class="cmt"># Launch 120 FPS native GPUI desktop studio (no args opens GUI)</span>
+cargo run --release -p dblens-app
+
+<span class="cmt"># Run integrated CLI via the SAME client binary to install Agent Skill</span>
+cargo run --release -p dblens-app -- skill install</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./index.html">
+            <img src="./assets/img/favicon.svg" alt="DBLens" width="24" height="24">
+            <span>DBLens</span>
+          </a>
+          <p style="margin:12px 0 0;max-width:300px;color:var(--ink-muted);">
+            Native Rust + GPUI multi-datasource database studio and Agent CLI built for speed, safety, and global teams.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#capabilities">Features</a></li>
+            <li><a href="#agent-cli">Integrated CLI &amp; Agent Skill</a></li>
+            <li><a href="#datasources">Supported Engines</a></li>
+            <li><a href="./compare.html">Competitor Matrix</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="./docs.html#install">Installation &amp; Build</a></li>
+            <li><a href="./docs.html#cli">CLI &amp; SKILL.md Guide</a></li>
+            <li><a href="./docs.html#timemachine">Time Machine Rollback</a></li>
+            <li><a href="./docs.html#shortcuts">Keyboard Shortcuts</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="./pricing.html">Pricing &amp; Licensing</a></li>
+            <li><a href="./checkout.html">Checkout (Global &amp; CN)</a></li>
+            <li><a href="./portal.html">Subscription Portal</a></li>
+            <li><a href="./llms.txt">llms.txt Index</a></li>
+            <li><a href="./sitemap.xml">XML Sitemap</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 DBLens. Native Rust + GPUI Database Studio &amp; Agent CLI.</span>
+        <span>EN · 中文 · 日本語 · DE · ES  |  Ed25519 Offline Licensing · SHA-256 Audit</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>

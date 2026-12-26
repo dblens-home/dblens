@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBLens Subscription Portal — Manage Licenses, Renewals, Upgrades &amp; Invoices</title>
+  <meta name="description" content="Self-service DBLens customer portal: look up active Pro and Team subscriptions, copy or verify Ed25519 offline license keys, renew, upgrade seats, cancel, resume, and view payment invoices.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://dblens.dev/portal.html">
+  <link rel="alternate" hreflang="en" href="https://dblens.dev/portal.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://dblens.dev/portal.html?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://dblens.dev/portal.html?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://dblens.dev/portal.html?lang=de">
+  <link rel="alternate" hreflang="es" href="https://dblens.dev/portal.html?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://dblens.dev/portal.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dblens.dev/portal.html">
+  <meta property="og:title" content="DBLens Subscription &amp; Ed25519 License Portal">
+  <meta property="og:description" content="Manage Stripe, Paddle, Alipay, and WeChat Pay subscriptions, verify Ed25519 keys, and inspect invoices.">
+  <meta property="og:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DBLens Subscription Portal">
+  <meta name="twitter:description" content="Renew, upgrade seats, cancel or resume subscriptions, and retrieve signed Ed25519 keys.">
+  <meta name="twitter:image" content="https://dblens.dev/assets/img/og-dblens.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dblens.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://dblens.dev/pricing.html" },
+      { "@type": "ListItem", "position": 3, "name": "Subscription Portal", "item": "https://dblens.dev/portal.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to portal</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/img/favicon.svg" alt="DBLens" width="28" height="28">
+        <span>DBLens</span>
+        <span class="brand-ver">v2.0</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="./index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="./index.html#agent-cli" data-i18n="nav_cli">CLI &amp; Agent</a></li>
+          <li><a href="./compare.html" data-i18n="nav_compare">Compare</a></li>
+          <li><a href="./pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="./portal.html" aria-current="page" data-i18n="nav_portal">Portal</a></li>
+          <li><a href="./docs.html" data-i18n="nav_docs">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" data-lang-select aria-label="Select display language">
+          <option value="en">EN</option>
+          <option value="zh-CN">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+        </select>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark theme">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-accent" href="./checkout.html" data-i18n="nav_new_order">New License</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="checkout-head">
+      <div class="container">
+        <div style="margin-bottom:8px;"><span class="step-num">CUSTOMER PORTAL / SUBSCRIPTIONS, LICENSES &amp; INVOICES</span></div>
+        <h1 data-i18n="prt_h1">Manage your DBLens subscriptions &amp; Ed25519 keys</h1>
+        <p data-i18n="prt_p">Retrieve offline license keys, verify Ed25519 signatures, renew annual cycles, upgrade from Pro to Team seats, or manage cancellation status across Stripe, Paddle, Alipay, and WeChat Pay orders.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding:36px 0 84px;" id="dblens-portal-app">
+      <div class="container">
+        <div class="panel-card" style="margin-bottom:24px;">
+          <form id="portal-lookup-form" class="portal-search-bar" novalidate>
+            <div class="field-group" style="flex:1;min-width:260px;">
+              <label class="field-label" for="portal-email-input">Customer Email Address</label>
+              <input id="portal-email-input" class="field-input" type="email" placeholder="alex@company.dev" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:40px;">Load Subscriptions &amp; Invoices</button>
+            <a class="btn btn-outline" style="height:40px;" href="./checkout.html">Purchase New Plan →</a>
+          </form>
+        </div>
+
+        <div id="portal-notice" role="status" aria-live="polite"></div>
+
+        <h2 style="margin:0 0 14px;font-size:1.18rem;">Active Subscriptions &amp; Licenses</h2>
+        <div id="portal-subs-mount">
+          <div class="panel-card">
+            <p style="margin:0;color:var(--ink-secondary);">Enter your checkout email above to query the live SQLite billing ledger.</p>
+          </div>
+        </div>
+
+        <h2 style="margin:36px 0 14px;font-size:1.18rem;">Order &amp; Invoice History</h2>
+        <div id="portal-orders-mount">
+          <p style="color:var(--ink-muted);margin:0;">Orders from Stripe, Paddle, Alipay, and WeChat Pay will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 DBLens. Self-Service Subscription Portal · Offline Ed25519 Licensing.</span>
+        <a href="./pricing.html">View Pricing Plans →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/i18n.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/billing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# DBLens — Native Rust + GPUI Multi-Datasource Database Studio & Agent CLI
+
+> Official site: https://dblens.dev/
+> Tech stack: Rust + GPUI (single unified `dblens` desktop client with <35 MB RAM, 120 FPS virtualized grid, built-in CLI terminal, headless `dblens <cmd>` JSON CLI & Agent `SKILL.md`) + `dblens-billing-server` (ACID SQLite payment & subscription ledger)
+> Languages: English (default), Simplified Chinese (zh-CN), Japanese (ja), German (de), Spanish (es)
+> Model: Open-Core (Community permanently free with unlimited connections, tabs, and rows; Pro perpetual $79 / ¥599 or $39/yr / ¥269/yr; Team $199/seat perpetual or $99/seat/yr)
+
+## Core Differentiators
+- **Safe-Prod Time Machine & Live Dry-Run Guardrail**: Estimates affected rows and previews 5 rows before executing mutating DML, then captures pre-image snapshots for 1-click transactional rollback.
+- **Integrated Client CLI (`dblens`) & Official Agent `SKILL.md`**: Built directly into the single `dblens` client (both as an interactive in-app CLI console and headless `dblens <command>` CLI — no separate app). Lets Claude Code, Cursor, Antigravity, and Codex safely operate every DBLens capability via `--json` output, `--mask-pii`, exit-code `2` Dry-Run guardrails, and 1-command Time Machine rollback (`dblens skill install`).
+- **Cross-Datasource Virtual Federation SQL**: Join tables across independent SQLite, PostgreSQL, and MySQL instances in a single SQL query (`sq_commerce__orders JOIN sq_analytics__customer_segments`).
+- **Visual EXPLAIN Auto Index Advisor & A/B Benchmarks**: Detects full table scans and temp sorts, generates composite `CREATE INDEX` DDL, and benchmarks exact speedup.
+- **Global & Domestic China Billing + Offline Ed25519 Licensing**: Native multi-gateway billing backend supporting Stripe (USD/EUR/JPY cards & Apple Pay), Paddle (Global VAT/GST MoR), Alipay / 支付宝 (CNY QR), and WeChat Pay / 微信支付 (Native v3 QR) with constant-time HMAC-SHA256 webhook verification, self-service subscription lifecycle (renew, upgrade, cancel, resume), and instant offline Ed25519 license key issuance.
+- **Enterprise Security**: Driver-level Read-Only Connection Locks, SHA-256 hash-chained tamper-evident audit logs (`dblens audit verify`), Schema-Only AI context, OS Keychain credential storage, and offline Ed25519 licensing.
+
+## Key Pages
+- Home: https://dblens.dev/
+- Objective Comparison (vs DataGrip / Navicat / TablePlus / DBeaver): https://dblens.dev/compare.html
+- Pricing & Offline Ed25519 Licensing: https://dblens.dev/pricing.html
+- Checkout (Stripe · Paddle · Alipay · WeChat Pay): https://dblens.dev/checkout.html
+- Self-Service Subscription & Invoice Portal: https://dblens.dev/portal.html
+- Developer, CLI & Agent Skill Docs: https://dblens.dev/docs.html
